@@ -2,6 +2,15 @@ import { defineMiddleware } from 'astro:middleware'
 
 export const AuthCheckMiddleware = defineMiddleware(
   async (ctx, next) => {
+
+    const splittedPath = ctx.url
+      .toString()
+      .split(ctx.url.origin)
+
+    // Временный редирект на главную страницу. Закрывает возможность открыть любую другую страницу
+    if (splittedPath[1] !== '/') {
+      return ctx.redirect('/')
+    }
     // const url = new URL(ctx.request.url)
 
     // console.log('HELLO', url)
