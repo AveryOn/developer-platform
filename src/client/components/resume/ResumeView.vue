@@ -417,7 +417,7 @@ const content = computed(() => translations[language.value])
                 <p v-if="job.link">
                   {{ content.labels.architecture }}
                   <a :href="job.link" target="_blank" rel="noopener noreferrer">{{ job.link.replace('https://', '')
-                  }}</a>
+                    }}</a>
                 </p>
                 <p>{{ job.description }}</p>
                 <p><strong>{{ content.labels.stack }}</strong> {{ job.stack }}</p>
@@ -498,13 +498,6 @@ const content = computed(() => translations[language.value])
   cursor: pointer;
 }
 
-.profile-photo__image {
-  width: 279px;
-  height: 279px;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
 @media (max-width: 760px) {
   .profile-photo__image {
     width: 203px;
@@ -517,19 +510,32 @@ const content = computed(() => translations[language.value])
   overflow: hidden;
   min-height: 1422px;
   padding: 81px 91px;
+
   --resume-text-primary: #20252c;
   --resume-text-secondary: #4b5563;
   --resume-accent: #8195aa;
 
   background-color: #ffffff;
-  background-image: linear-gradient(125deg,
-      #ffffff 0%,
-      #f0f1f3 30%,
-      #e4ebf2 55%,
-      #ffffff 80%,
-      #f0f1f3 100%);
-  background-size: 300% 300%;
-  animation: resume-gradient 24s ease-in-out infinite;
+  background-image:
+    radial-gradient(ellipse at center,
+      #d5dce3 0%,
+      transparent 75%),
+    radial-gradient(ellipse at center,
+      #dcdfe3 0%,
+      transparent 80%),
+    radial-gradient(ellipse at center,
+      #e1e5e9 0%,
+      transparent 75%);
+
+  background-size:
+    180vw 140vh,
+    150vw 180vh,
+    200vw 160vh;
+
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  animation: resume-gradient 90s ease-in-out infinite;
   color: var(--resume-text-primary);
 }
 
@@ -736,6 +742,15 @@ const content = computed(() => translations[language.value])
   margin-bottom: 5px;
 }
 
+.profile-photo__image {
+  width: 279px;
+  height: 279px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px dashed rgba(128, 128, 128, 0.637);
+  padding: 3px;
+}
+
 .profile-photo__placeholder {
   display: grid;
   width: 279px;
@@ -859,18 +874,31 @@ const content = computed(() => translations[language.value])
 
   0%,
   100% {
-    background-position: 0% 40%;
+    background-position:
+      -60vw -30vh,
+      40vw 10vh,
+      -20vw 50vh;
   }
 
-  50% {
-    background-position: 100% 60%;
+  33% {
+    background-position:
+      10vw 20vh,
+      -40vw -40vh,
+      30vw -20vh;
+  }
+
+  66% {
+    background-position:
+      -20vw 40vh,
+      20vw -20vh,
+      -50vw -40vh;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .resume-card {
     animation: none;
-    background-position: 50% 50%;
+    background-position: center;
   }
 }
 </style>
