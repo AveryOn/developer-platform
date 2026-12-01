@@ -1,5 +1,5 @@
 ---
-import ToastViewport from '~/client/components/shared/ToastViewport.vue'
+// import ToastViewport from '~/client/components/shd/ToastViewport.vue'
 
 export interface Props {
   title?: string
@@ -23,6 +23,8 @@ const {
       content="width=device-width, initial-scale=1"
     />
     <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
 
     <title>{title}</title>
   </head>
@@ -48,7 +50,7 @@ const {
           <slot name="footer" />
         </footer> -->
       </div>
-      <ToastViewport client:only="vue" position="bottom-right" />
+      <!-- <ToastViewport client:only="vue" position="bottom-right" /> -->
     </div>
   </body>
 </html>
