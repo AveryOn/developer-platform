@@ -1,10 +1,9 @@
 @font-face {
   font-family: 'Montserrat';
-  src: url('/fonts/montserrat/montserrat-variable.ttf')
-    format('truetype');
+  src: url('/fonts/montserrat/montserrat-variable.ttf') format('truetype');
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -12,13 +11,12 @@
   src: url('/fonts/nunito/nunito-variable.ttf') format('truetype');
   font-weight: 200 1000;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
   font-family: 'WDXL Lubrifont TC';
-  src: url('/fonts/wdxl-lubrifont/wdxl-lubrifont-regular.ttf')
-    format('truetype');
+  src: url('/fonts/wdxl-lubrifont/wdxl-lubrifont-regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
